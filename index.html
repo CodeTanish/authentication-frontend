@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auth App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <h2 class="nav-logo">🔐 AuthApp</h2>
+      <div id="nav-links">
+        <button class="nav-btn" onclick="showPage('login')">Login</button>
+        <button class="nav-btn" onclick="showPage('register')">Register</button>
+      </div>
+      <div id="nav-user" class="hidden">
+        <span id="nav-username"></span>
+        <button class="nav-btn logout-btn" onclick="logoutUser()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- LOADER -->
+  <div id="loader" class="loader-overlay hidden">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- LOGIN PAGE -->
+  <section id="login-page" class="page">
+    <div class="form-card">
+      <h1 class="form-title">Welcome Back</h1>
+      <p class="form-subtitle">Enter your credentials to login</p>
+
+      <form id="login-form" onsubmit="loginUser(event)">
+        <div class="input-group">
+          <label for="login-username">Username</label>
+          <input
+            type="text"
+            id="login-username"
+            placeholder="Enter your username"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="login-password">Password</label>
+          <input
+            type="password"
+            id="login-password"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+
+        <button type="submit" class="submit-btn">Sign In</button>
+      </form>
+
+      <p class="form-footer">
+        Don't have an account?
+        <span class="link" onclick="showPage('register')">Register</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- REGISTER PAGE -->
+  <section id="register-page" class="page hidden">
+    <div class="form-card">
+      <h1 class="form-title">Create Account</h1>
+      <p class="form-subtitle">Fill in your details to register</p>
+
+      <form id="register-form" onsubmit="registerUser(event)">
+        <div class="input-group">
+          <label for="register-username">Username</label>
+          <input
+            type="text"
+            id="register-username"
+            placeholder="Choose a username"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="register-email">Email</label>
+          <input
+            type="email"
+            id="register-email"
+            placeholder="Enter your email"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="register-password">Password</label>
+          <input
+            type="password"
+            id="register-password"
+            placeholder="Create a password"
+            required
+            minlength="6"
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="register-role">Role</label>
+          <select id="register-role">
+            <option value="ADMIN">Admin</option>
+            <option value="USER">User</option>
+          </select>
+        </div>
+
+        <button type="submit" class="submit-btn">Register</button>
+      </form>
+
+      <p class="form-footer">
+        Already have an account?
+        <span class="link" onclick="showPage('login')">Login</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- PROFILE PAGE -->
+  <section id="profile-page" class="page hidden">
+    <div class="profile-card">
+      <div class="profile-header">
+        <div id="profile-avatar" class="profile-avatar"></div>
+        <h1 id="profile-name" class="profile-name"></h1>
+        <p id="profile-role" class="profile-role"></p>
+      </div>
+
+      <div class="profile-body">
+        <div class="profile-row">
+          <span class="profile-label">📧 Email</span>
+          <span id="profile-email" class="profile-value"></span>
+        </div>
+
+        <div class="profile-row">
+          <span class="profile-label">👤 Username</span>
+          <span id="profile-username" class="profile-value"></span>
+        </div>
+
+        <div class="profile-row">
+          <span class="profile-label">🔑 Role</span>
+          <span id="profile-user-role" class="profile-value"></span>
+        </div>
+
+        <div class="profile-row">
+          <span class="profile-label">✅ Verified</span>
+          <span id="profile-verified" class="profile-value"></span>
+        </div>
+
+        <div class="profile-row">
+          <span class="profile-label">📅 Joined</span>
+          <span id="profile-created" class="profile-value"></span>
+        </div>
+      </div>
+
+      <button class="submit-btn logout-full-btn" onclick="logoutUser()">
+        Logout
+      </button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
